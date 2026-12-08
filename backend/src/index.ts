@@ -1,10 +1,9 @@
 import "dotenv/config"
 
-import { app } from "./app.js";
+import app from "./app.js";
 import { dotenv } from "./config/dotenv.js";
 import { syncDatabase } from "./db/sync.js";
 import { ConnectionError } from "sequelize";
-import { ZodError } from "zod";
 
 async function startServer() {
   try {

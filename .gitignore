@@ -2,3 +2,5 @@ dist
 .env
 .editorconfig
 node_modules
+.vscode
+.cursor
