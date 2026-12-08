@@ -1,5 +1,5 @@
 import express, { type Express } from "express";
-import database from "./db/database.js";
+import "./models/index.js";
 
 export const app: Express = express();
 
