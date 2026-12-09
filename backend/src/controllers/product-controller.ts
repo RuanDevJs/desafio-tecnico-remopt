@@ -5,6 +5,7 @@ import CreateNewProductUseCase from "../use-cases/products/create-new-product-us
 import FindAllProductsUseCase from "../use-cases/products/find-all-products-use-case.js";
 import FindProductByIdUseCase from "../use-cases/products/find-product-by-id-use-case.js";
 import FindProductsByNameUseCase from "../use-cases/products/find-products-by-name-use-case.js";
+import DeleteProductUseCase from "../use-cases/products/delete-product-use-case.js";
 import UpdateProductUseCase from "../use-cases/products/update-product-use-case.js";
 
 const createProductPayloadSchema = z.object({
@@ -21,7 +22,7 @@ const updateProductPayloadSchema = z
   })
   .refine(
     (payload) => payload.name !== undefined || payload.price !== undefined || payload.stock !== undefined,
-    { message: "Informe ao menos um campo para atualizar." },
+    { message: "Informe ao menos um campo para atualizar.", path: ["payload"] },
   );
 
 function handleError(error: unknown, response: Response) {
@@ -82,6 +83,20 @@ export async function update(request: Request, response: Response) {
       if (invalidId) {
         return response.status(400).json({ message: "ID do produto inválido." });
       }
+    }
+
+    return handleError(error, response);
+  }
+}
+
+export async function remove(request: Request, response: Response) {
+  try {
+    const id = z.uuid().parse(request.params.id);
+    await new DeleteProductUseCase().execute(id);
+    return response.status(204).send();
+  } catch (error) {
+    if (error instanceof ZodError) {
+      return response.status(400).json({ message: "ID do produto inválido." });
     }
 
     return handleError(error, response);
