@@ -7,10 +7,7 @@ import {
 } from "sequelize";
 import { database } from "../db/database.js";
 
-export class Product extends Model<
-  InferAttributes<Product>,
-  InferCreationAttributes<Product>
-> {
+export class Product extends Model<InferAttributes<Product>, InferCreationAttributes<Product>> {
   declare id: CreationOptional<string>;
   declare name: string;
   declare price: string;

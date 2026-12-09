@@ -22,7 +22,7 @@ const updateProductPayloadSchema = z
   })
   .refine(
     (payload) => payload.name !== undefined || payload.price !== undefined || payload.stock !== undefined,
-    { message: "Informe ao menos um campo para atualizar." },
+    { message: "Informe ao menos um campo para atualizar.", path: ["payload"] },
   );
 
 function handleError(error: unknown, response: Response) {
