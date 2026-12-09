@@ -11,7 +11,7 @@ const payload: CreateProductPayload = {
   stock: 10,
 };
 
-describe("Create New Produc tUseCase", () => {
+describe("Create New Product UseCase", () => {
   let createdId: string | undefined;
 
   afterEach(async () => {
