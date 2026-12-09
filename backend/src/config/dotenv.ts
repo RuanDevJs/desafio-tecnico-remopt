@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 const dotEnvSchema = z.object({
+  NODE_ENV: z.enum(["dev", "test"]).default("dev"),
   SERVER_HOST: z.string(),
   SERVER_PORT: z.string(),
   DATABASE_USERNAME: z.string(),

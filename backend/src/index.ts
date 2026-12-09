@@ -1,5 +1,4 @@
 import "dotenv/config"
-
 import app from "./app.js";
 import { dotenv } from "./config/dotenv.js";
 import { syncDatabase } from "./db/sync.js";
