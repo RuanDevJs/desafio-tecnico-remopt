@@ -49,7 +49,7 @@ export async function findAll(request: Request, response: Response) {
 
 export async function findById(request: Request, response: Response) {
   try {
-    const id = z.string().uuid().parse(request.params.id);
+    const id = z.uuid().parse(request.params.id);
     const product = await new FindProductByIdUseCase().execute(id);
     return response.status(200).json({ data: product });
   } catch (error) {
