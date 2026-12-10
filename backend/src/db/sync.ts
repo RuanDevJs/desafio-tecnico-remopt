@@ -1,5 +1,5 @@
 import { database } from "./database.js";
-import * as Models from "../index.js";
+import "../models/index.js";
 
 export async function syncDatabase() {
   try {

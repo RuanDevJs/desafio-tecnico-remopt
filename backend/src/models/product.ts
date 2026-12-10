@@ -7,6 +7,13 @@ import {
 } from "sequelize";
 import { database } from "../db/database.js";
 
+const NON_NEGATIVE_STOCK = "products_stock_non_negative";
+
+async function ensureNonNegativeStock(): Promise<void> {
+  await database.query(`ALTER TABLE products DROP CONSTRAINT IF EXISTS ${NON_NEGATIVE_STOCK}`);
+  await database.query(`ALTER TABLE products ADD CONSTRAINT ${NON_NEGATIVE_STOCK} CHECK (stock >= 0)`);
+}
+
 export class Product extends Model<InferAttributes<Product>, InferCreationAttributes<Product>> {
   declare id: CreationOptional<string>;
   declare name: string;
@@ -48,5 +55,10 @@ Product.init(
     sequelize: database,
     tableName: "products",
     timestamps: true,
+    hooks: {
+      afterSync: async () => {
+        await ensureNonNegativeStock();
+      },
+    },
   },
 );

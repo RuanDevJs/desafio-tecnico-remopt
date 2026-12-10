@@ -4,7 +4,7 @@ services:
     container_name: supermarket-postgres
     restart: unless-stopped
     ports:
-      - "${DATABASE_PORT}:5432"
+      - "${DATABASE_PORT:-5432}:5432"
     environment:
       POSTGRES_USER: ${DATABASE_USERNAME:-root}
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-123456}
@@ -38,6 +38,28 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+
+  # docker compose --profile test run --rm --build test
+  test:
+    profiles: ["test"]
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: test
+    environment:
+      NODE_ENV: test
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: "5150"
+      DATABASE_HOST: postgres
+      DATABASE_PORT: "5432"
+      DATABASE_USERNAME: ${DATABASE_USERNAME:-root}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-123456}
+      DATABASE_NAME: supermarket_test
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["npm", "run", "test:docker"]
+    restart: "no"
 
 volumes:
   postgres_data:
