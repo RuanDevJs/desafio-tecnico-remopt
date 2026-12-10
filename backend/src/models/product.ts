@@ -1,14 +1,19 @@
-import { DataTypes, Model } from "sequelize";
+import {
+  DataTypes,
+  Model,
+  type CreationOptional,
+  type InferAttributes,
+  type InferCreationAttributes,
+} from "sequelize";
 import { database } from "../db/database.js";
 
-// Permite declarar os atributos da entidade para o TypeScript sem criar propriedades reais na instância em tempo de execução
-export class Product extends Model {
-  declare id: string;
+export class Product extends Model<InferAttributes<Product>, InferCreationAttributes<Product>> {
+  declare id: CreationOptional<string>;
   declare name: string;
   declare price: string;
   declare stock: number;
-  declare createdAt: Date;
-  declare updatedAt: Date;
+  declare createdAt: CreationOptional<Date>;
+  declare updatedAt: CreationOptional<Date>;
 }
 
 Product.init(

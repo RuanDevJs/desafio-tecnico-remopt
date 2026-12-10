@@ -18,5 +18,26 @@ services:
       retries: 10
       start_period: 10s
 
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: supermarket-api
+    restart: unless-stopped
+    ports:
+      - "${SERVER_PORT:-5150}:${SERVER_PORT:-5150}"
+    environment:
+      NODE_ENV: dev
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: ${SERVER_PORT:-5150}
+      DATABASE_HOST: postgres
+      DATABASE_PORT: "5432"
+      DATABASE_USERNAME: ${DATABASE_USERNAME:-root}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-123456}
+      DATABASE_NAME: ${DATABASE_NAME:-supermarket_database}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   postgres_data:
