@@ -1,12 +1,13 @@
 "use client";
 
-import { Box, Container, Dialog, Divider, Grid, Skeleton, Stack, Typography } from '@mui/material'
+import { Box, Container, Divider, Grid, Skeleton, Stack, Typography } from '@mui/material'
 
 import { colors } from '@/colors'
+import { ProductDialog } from '@/components/ProductDialog';
 import useProducts from '@/hooks/useProducts';
 
-import HeadingProductSection from './heading-products-section';
-import ListAllProductSection from './list-all-products-section'
+import HeadingProductSection from './Heading';
+import ListAllProductSection from './Products'
 
 const skeletonCards = Array.from({ length: 9 }, (_, index) => index);
 
@@ -59,6 +60,7 @@ export default function HomeContainer() {
         <Divider sx={{ borderBottomWidth: 2, borderColor: colors.ink, mb: 3 }} />
 
         <ListAllProductSection data={data.data} />
+        <ProductDialog />
       </Container>
     )
   }

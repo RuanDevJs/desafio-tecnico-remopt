@@ -6,10 +6,24 @@ import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
+import Link from "next/link";
 
 import { colors } from "@/colors";
 
-const links = ["CONHECER PRODUTOS", "MEUS PEDIDOS"];
+const links = [
+  {
+    routing: "/",
+    text: "CONHECER PRODUTOS",
+  },
+  {
+    routing: "/meus-pedidos",
+    text: "MEUS PEDIDOS"
+  },
+  {
+    routing: "/meus-pedidos",
+    text: "<Conhecer Ruan Vitor />"
+  }
+];
 
 export function SiteHeader() {
   return (
@@ -76,7 +90,7 @@ export function SiteHeader() {
             sx={{ alignItems: "center", justifySelf: { lg: "center" } }}
           >
             {links.map((label, index) => (
-              <Stack key={label} direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+              <Stack key={label.routing} direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
                 {index > 0 ? (
                   <Typography sx={{ color: "text.secondary", fontSize: 12 }}>/</Typography>
                 ) : null}
@@ -84,7 +98,9 @@ export function SiteHeader() {
                   color="inherit"
                   sx={{ fontSize: 12, fontWeight: 400, letterSpacing: "0.14em", minWidth: 0, py: "5px", px: "12px", borderRadius: "5px" }}
                 >
-                  {label}
+                  <Link href={label.routing} style={{ display: "block", fontSize: 12, fontWeight: 400, letterSpacing: "0.14em", textDecoration: "none", color: colors.ink }}>
+                    {label.text}
+                  </Link>
                 </Button>
               </Stack>
             ))}

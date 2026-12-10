@@ -1,13 +1,14 @@
 import Box from "@mui/material/Box";
 
-import HomeContainer from "@/components/home/home-container";
-import { SiteHeader } from "@/components/site-header";
+import { SiteHeader } from "@/components/Header";
+import HomeContainer from "@/components/home/Container";
 
 export default function HomePage() {
   return (
     <Box component="main">
       <SiteHeader />
       <HomeContainer />
+
     </Box>
   );
 }

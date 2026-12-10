@@ -1,3 +1,4 @@
+"use client"
 import { ArrowOutward } from "@mui/icons-material";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -7,6 +8,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 
 import { colors } from "@/colors";
+import { useDialogStore } from "@/stores/dialog-store";
 import type { Product } from "@/types/product";
 
 type ProductCardProps = {
@@ -18,7 +20,7 @@ type ProductCardProps = {
 export function ProductCard({ product, index, total }: ProductCardProps) {
   const inStock = product.stock > 0;
   const statusColor = inStock ? colors.stock : colors.muted;
-
+  const { persist } = useDialogStore();
   return (
     <Card
       variant="outlined"
@@ -97,6 +99,7 @@ export function ProductCard({ product, index, total }: ProductCardProps) {
               px: 1.5,
               py: 0.75,
             }}
+            onClick={() => persist({ selectedProduct: product, showDialog: true })}
           >
             VER DETALHES
           </Button>
