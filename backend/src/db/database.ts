@@ -9,6 +9,7 @@ function logging(ENV: typeof dotenv.NODE_ENV) {
 
 export const database = new Sequelize({
   dialect: "postgres",
+  host: dotenv.DATABASE_HOST,
   username: dotenv.DATABASE_USERNAME,
   password: dotenv.DATABASE_PASSWORD,
   database: dotenv.DATABASE_NAME,
