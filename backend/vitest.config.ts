@@ -5,7 +5,7 @@ config({ path: ".env.test", override: true });
 
 export default defineConfig({
   test: {
-    dir: "./",
+    dir: "./src",
     environment: "node",
     fileParallelism: false,
   },
