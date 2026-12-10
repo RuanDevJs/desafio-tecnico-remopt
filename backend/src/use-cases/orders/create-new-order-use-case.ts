@@ -2,8 +2,11 @@ import type { CreateOrderPayload } from "../../controllers/order-controller.js";
 import { database } from "../../db/database.js";
 import { InsufficientStockError } from "../../errors/insufficient-stock-error.js";
 import { NotFoundError } from "../../errors/not-found-error.js";
+import { OrderItem } from "../../models/order-item.js";
+import { Order } from "../../models/order.js";
 import { Product } from "../../models/product.js";
 import FindAllProductsUseCase from "../products/find-all-products-use-case.js";
+import FindOrderByIdUseCase from "./find-order-by-id-use-case.js";
 
 interface IProduct {
   id: string;
@@ -43,7 +46,7 @@ export default class CreateNewOrderUseCase {
         transaction
       });
 
-      const productByIdMap = new Map<string, IProduct>(productsList.map((product) => [product.id, product.dataValues]));
+      const productByIdMap = new Map<string, Product>(productsList.map((product) => [product.id, product]));
       const missingProducts = productIdsInCartOrder.filter(productId => !productByIdMap.has(productId));
 
       if (missingProducts.length >= 1 && missingProducts) {
@@ -51,7 +54,7 @@ export default class CreateNewOrderUseCase {
         throw new NotFoundError("Produtos não encontrado: " + missingProducts)
       }
 
-      const reservedProducts: { product: IProduct, quantity: number }[] = [];
+      const reservedProducts: { product: Product, quantity: number }[] = [];
       const insufficientProductNames: string[] = [];
 
       productIdsInCartOrder.forEach((productId) => {
@@ -65,12 +68,41 @@ export default class CreateNewOrderUseCase {
       })
 
       if (insufficientProductNames.length > 0) {
+        console.error("É PRA LANÇAR O ERRO")
         throw new InsufficientStockError("Estoque zerado para os produtos: " + insufficientProductNames);
       }
 
       let totalInCents = 0;
 
       reservedProducts.forEach(({ product, quantity }) => { totalInCents += decimalToCents(product.price) * quantity });
+
+      const order = await Order.create({ total: centsToDecimal(totalInCents) }, { transaction });
+
+      await OrderItem.bulkCreate(
+        reservedProducts.map((item) => ({
+          orderId: order.id,
+          productId: item.product.id,
+          quantity: item.quantity,
+          unitPrice: item.product.price,
+        })),
+        { transaction },
+      );
+
+      for (const { product, quantity } of reservedProducts) {
+        product.stock -= quantity;
+        await product.save({ transaction });
+      }
+
+      const findOrderByIdUseCase = new FindOrderByIdUseCase();
+      const createdOrder = await findOrderByIdUseCase.execute(order.id, {
+        include: [{ model: OrderItem, include: [{ model: Product, attributes: ["id", "name"] }] }],
+        order: [[OrderItem, "createdAt", "ASC"]],
+        transaction,
+      })
+
+      if (!createdOrder) throw new NotFoundError("Pedido não encontrado.");
+
+      return createdOrder;
     })
 
   }

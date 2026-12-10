@@ -4,6 +4,8 @@ import { syncDatabase } from "./db/sync.js";
 import app from "./app.js";
 import { ConnectionError } from "sequelize";
 
+import "./models/index.js";
+
 async function startServer() {
   const SERVER_PORT = Number(dotenv.SERVER_PORT);
   try {
