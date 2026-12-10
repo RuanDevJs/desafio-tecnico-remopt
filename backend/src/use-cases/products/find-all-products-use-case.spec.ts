@@ -46,17 +46,34 @@ describe("FindAllProductsUseCase", () => {
 });
 
 describe("Find All Products Use Case", () => {
+  const createdIds: string[] = [];
+
+  afterEach(async () => {
+    if (createdIds.length === 0) {
+      return;
+    }
+
+    await Product.destroy({ where: { id: createdIds } });
+    createdIds.length = 0;
+  });
+
   it("should be able to list all products", async () => {
+    const created = await Product.create({
+      name: `PRODUTO LISTA ${randomUUID()}`,
+      price: "3.50",
+      stock: 4,
+    });
+    createdIds.push(created.id);
+
     const response = await (await request(app).get("/products")).body as IProductResponse;
     expect(response).toHaveProperty("data")
-    expect(response.data.length).greaterThan(0);
     expect(response.data).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          name: expect.any(String),
-          id: expect.any(String),
-          price: expect.any(String),
-          stock: expect.any(Number),
+          id: created.id,
+          name: created.name,
+          price: "3.50",
+          stock: 4,
           createdAt: expect.any(String),
           updatedAt: expect.any(String),
         }),
@@ -65,15 +82,22 @@ describe("Find All Products Use Case", () => {
   });
 
   it("should be able to search by query name", async () => {
-    const response = await (await request(app).get("/products?name=Coca")).body as IProductResponse;
+    const token = randomUUID();
+    const created = await Product.create({
+      name: `COCA TESTE ${token}`,
+      price: "5.50",
+      stock: 8,
+    });
+    createdIds.push(created.id);
+
+    const response = await (await request(app).get(`/products?name=${token}`)).body as IProductResponse;
     expect(response).toHaveProperty("data")
-    expect(response.data.length).greaterThan(0);
     expect(response.data).toEqual([
       expect.objectContaining({
-        name: expect.any(String),
-        id: expect.any(String),
-        price: expect.any(String),
-        stock: expect.any(Number),
+        id: created.id,
+        name: created.name,
+        price: "5.50",
+        stock: 8,
         createdAt: expect.any(String),
         updatedAt: expect.any(String)
       })
