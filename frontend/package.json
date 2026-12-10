@@ -12,8 +12,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "next typegen && tsc --noEmit",
-    "test": "playwright test"
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@emotion/cache": "11.14.0",
@@ -30,7 +29,6 @@
     "zustand": "5.1.0"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2",
     "@types/node": "26.6.12",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",

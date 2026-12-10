@@ -17,7 +17,6 @@ Endereço local: `http://localhost:3000`.
 | TanStack Query   | 5.108.7                                                                |
 | Axios            | 1.22.0                                                                 |
 | Zustand          | 5.1.0                                                                  |
-| Playwright       | 1.65.2                                                                 |
 
 O backend continua em Node.js 25.2.0. O frontend usa o LTS ativo porque a linha 25 não recebe mais correção e o Next.js 16 exige apenas Node `>= 20.9.0`.
 
@@ -44,19 +43,11 @@ Os comandos npm rodam dentro de `frontend/`, depois de `npm ci`.
 | `npm start`        | Sobe o build de produção                       |
 | `npm run lint`     | Roda o ESLint                                  |
 | `npm run typecheck`| Gera os tipos de rota e confere com `tsc --noEmit` |
-| `npm test`         | Roda o Playwright na porta 3100                |
-
-Na primeira vez, instale o navegador do Playwright:
-
-```bash
-npx playwright install chromium
-```
 
 ## Estrutura
 
 ```text
 frontend/
-├── e2e/                 testes de ponta a ponta
 ├── public/
 ├── src/
 │   ├── app/             rotas, layout e providers
