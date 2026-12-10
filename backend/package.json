@@ -8,6 +8,7 @@
   },
   "scripts": {
     "test": "NODE_ENV=test vitest run",
+    "test:docker": "sh ./scripts/test-in-docker.sh",
     "dev": "NODE_ENV=dev tsx --watch ./src/index.ts",
     "start": "NODE_ENV=prod node ./dist/index.js",
     "prebuild": "NODE_ENV=test vitest run",

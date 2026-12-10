@@ -11,6 +11,20 @@ COPY src ./src
 
 RUN npx tsc -p tsconfig.build.json
 
+FROM node:25.2.0-bookworm-slim AS test
+
+WORKDIR /app
+
+COPY package.json package-lock.json .npmrc ./
+COPY tsconfig.json tsconfig.build.json vitest.config.ts ./
+
+RUN npm ci
+
+COPY src ./src
+COPY scripts ./scripts
+
+CMD ["npm", "run", "test:docker"]
+
 FROM node:25.2.0-bookworm-slim
 
 WORKDIR /app
