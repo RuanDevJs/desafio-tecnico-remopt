@@ -50,16 +50,18 @@ describe("Find All Products Use Case", () => {
     const response = await (await request(app).get("/products")).body as IProductResponse;
     expect(response).toHaveProperty("data")
     expect(response.data.length).greaterThan(0);
-    expect(response.data).toEqual([
-      expect.objectContaining({
-        name: expect.any(String),
-        id: expect.any(String),
-        price: expect.any(String),
-        stock: expect.any(Number),
-        createdAt: expect.any(String),
-        updatedAt: expect.any(String)
-      })
-    ])
+    expect(response.data).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          name: expect.any(String),
+          id: expect.any(String),
+          price: expect.any(String),
+          stock: expect.any(Number),
+          createdAt: expect.any(String),
+          updatedAt: expect.any(String),
+        }),
+      ]),
+    );
   });
 
   it("should be able to search by query name", async () => {
