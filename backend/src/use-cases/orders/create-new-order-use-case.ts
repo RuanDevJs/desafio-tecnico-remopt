@@ -68,7 +68,6 @@ export default class CreateNewOrderUseCase {
       })
 
       if (insufficientProductNames.length > 0) {
-        console.error("É PRA LANÇAR O ERRO")
         throw new InsufficientStockError("Estoque zerado para os produtos: " + insufficientProductNames);
       }
 

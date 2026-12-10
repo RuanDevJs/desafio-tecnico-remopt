@@ -1,3 +1,4 @@
+import "./models/index.js";
 import express, { type Express } from "express";
 import bodyParser from "body-parser";
 import orderRouter from "./routes/order.route.js";
