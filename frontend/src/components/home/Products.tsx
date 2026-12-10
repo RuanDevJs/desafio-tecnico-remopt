@@ -2,11 +2,14 @@
 
 import Grid from "@mui/material/Grid";
 
-import { ProductCard } from "@/components/product-card";
+import { ProductCard } from "@/components/ProductCard";
 import type { Product } from "@/types/product";
 
+interface IProps {
+  data: Product[];
+}
 
-export default function ListAllProductSection({ data }: { data: Product[] }) {
+export default function ListAllProductSection({ data }: IProps) {
   return (
     <Grid container spacing={3}>
       {data.map((product, index) => {
