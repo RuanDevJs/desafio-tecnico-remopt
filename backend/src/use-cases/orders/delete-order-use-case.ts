@@ -1,9 +1,11 @@
 import { database } from "../../db/database.js";
+import { InsufficientStockError } from "../../errors/insufficient-stock-error.js";
 import { OrderItem } from "../../models/index.js";
 import FindAllProductsUseCase from "../products/find-all-products-use-case.js";
 import FindOrderByIdUseCase from "./find-order-by-id-use-case.js";
 
 export default class DeleteOrderUseCase {
+
   async execute(id: string): Promise<void> {
     await database.transaction(async (transaction) => {
       const order = await new FindOrderByIdUseCase().execute(id, {
@@ -11,7 +13,7 @@ export default class DeleteOrderUseCase {
         lock: transaction.LOCK.UPDATE,
       });
 
-      const items = await OrderItem.findAll({
+      const orderItems = await OrderItem.findAll({
         where: { orderId: order.id },
         transaction,
         lock: transaction.LOCK.UPDATE,
@@ -20,10 +22,7 @@ export default class DeleteOrderUseCase {
 
       const quantityByProductId = new Map<string, number>();
 
-      items.forEach((item) => {
-        const currentQuantity = quantityByProductId.get(item.productId) ?? 0;
-        quantityByProductId.set(item.productId, currentQuantity + item.quantity);
-      });
+      orderItems.forEach((item) => { quantityByProductId.set(item.productId, item.quantity); });
 
       const productIds = [...quantityByProductId.keys()].sort();
 
@@ -41,7 +40,7 @@ export default class DeleteOrderUseCase {
           const product = productById.get(productId);
           const quantity = quantityByProductId.get(productId);
 
-          if (!product || quantity === undefined) continue;
+          if (!product || quantity === undefined) throw new InsufficientStockError(`Inconsistência ao devolver estoque: ${productId}`);;
 
           product.stock += quantity;
           await product.save({ transaction });

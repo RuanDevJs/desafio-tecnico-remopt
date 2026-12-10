@@ -45,8 +45,7 @@ export default class UpdateOrderUseCase {
       const previousQuantityByProductId = new Map<string, number>();
 
       currentItems.forEach((item) => {
-        const currentQuantity = previousQuantityByProductId.get(item.productId) ?? 0;
-        previousQuantityByProductId.set(item.productId, currentQuantity + item.quantity);
+        previousQuantityByProductId.set(item.productId, item.quantity);
       });
 
       const productIds = [...new Set([...previousQuantityByProductId.keys(), ...productIdsInCartOrder])].sort();
@@ -67,6 +66,7 @@ export default class UpdateOrderUseCase {
       const insufficientProductNames: string[] = [];
       const nextStockByProductId = new Map<string, number>();
 
+      /** Trecho do código que salva a versão prévia da quantidade dos PRODUTOS! **/
       productIds.forEach((productId) => {
         const product = productById.get(productId);
         if (!product) return;
@@ -84,6 +84,8 @@ export default class UpdateOrderUseCase {
       }
 
       let totalInCents = 0;
+
+      /** Trecho do código que altera os PEDIDOS! Dessa forma, fazendo o UPDATE! **/
 
       const nextItems = productIdsInCartOrder.map((productId) => {
         const product = productById.get(productId);
