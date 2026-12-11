@@ -5,12 +5,12 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 
 import { colors } from "@/colors";
-import type { OrderLine } from "@/types/order";
+import type { OrderItem } from "@/types/order";
 
 import { formatBRL, formatLineSubtotal, unitsLabel } from "./format";
 
 type OrderItemCardProps = {
-  item: OrderLine;
+  item: OrderItem;
 };
 
 export function OrderItemCard({ item }: OrderItemCardProps) {
@@ -32,7 +32,7 @@ export function OrderItemCard({ item }: OrderItemCardProps) {
           textTransform: "uppercase",
         }}
       >
-        {item.productName}
+        {item.Product.name}
       </Typography>
 
       <Typography sx={{ color: "text.secondary", fontSize: 12, fontWeight: 700, letterSpacing: "0.06em" }}>

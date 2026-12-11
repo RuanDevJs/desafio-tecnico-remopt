@@ -1,13 +1,20 @@
-export type OrderLine = {
+export type OrderItem = {
   id: string;
-  productName: string;
   quantity: number;
   unitPrice: string;
+  Product: {
+    id: string;
+    name: string;
+  };
 };
 
 export type Order = {
   id: string;
   total: string;
   createdAt: string;
-  items: OrderLine[];
+  OrderItems: OrderItem[];
 };
+
+export interface FindAllOrdersResponse {
+  data: Order[];
+}

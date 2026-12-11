@@ -12,7 +12,7 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 import { forwardRef, type ReactElement, type Ref } from "react";
 
 import { colors } from "@/colors";
-import type { Order } from "@/types/order";
+import { useOrderDialogStore } from "@/stores/order-dialog-store";
 
 import { formatBRL, formatOrderDateTime, shortOrderId } from "./format";
 import { OrderItemCard } from "./OrderItemCard";
@@ -24,20 +24,24 @@ const SlideUp = forwardRef(function SlideUp(
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
-type OrderDialogProps = {
-  order: Order | null;
-  onClose: () => void;
-};
-
-export function OrderDialog({ order, onClose }: OrderDialogProps) {
+export function OrderDialog() {
+  const { data, persist } = useOrderDialogStore();
+  const order = data?.selectedOrder ?? null;
+  const open = Boolean(data?.showDialog);
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)", { noSsr: true });
-  const open = order !== null;
-  const itemCount = order?.items.length ?? 0;
+  const itemCount = order?.OrderItems.length ?? 0;
+
+  function close() {
+    persist({
+      selectedOrder: order,
+      showDialog: false,
+    });
+  }
 
   return (
     <Dialog
       open={open}
-      onClose={onClose}
+      onClose={close}
       aria-labelledby="order-dialog-title"
       slots={{ transition: SlideUp }}
       transitionDuration={reduceMotion ? 0 : 320}
@@ -123,7 +127,7 @@ export function OrderDialog({ order, onClose }: OrderDialogProps) {
         </Box>
         <IconButton
           aria-label="Fechar"
-          onClick={onClose}
+          onClick={close}
           sx={{
             border: `1px solid ${colors.ink}`,
             borderRadius: 0,
@@ -140,7 +144,7 @@ export function OrderDialog({ order, onClose }: OrderDialogProps) {
       <Box sx={{ flex: 1, minHeight: 0, overflowY: "auto", px: 2.5, py: 2.5 }}>
         {order ? (
           <Stack spacing={1.5}>
-            {order.items.map((item) => (
+            {order.OrderItems.map((item) => (
               <OrderItemCard key={item.id} item={item} />
             ))}
           </Stack>
@@ -176,7 +180,7 @@ export function OrderDialog({ order, onClose }: OrderDialogProps) {
           <Button
             type="button"
             fullWidth
-            onClick={onClose}
+            onClick={close}
             sx={{
               bgcolor: colors.ink,
               borderRadius: "6px",

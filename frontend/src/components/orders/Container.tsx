@@ -2,20 +2,41 @@
 
 import Container from "@mui/material/Container";
 import Divider from "@mui/material/Divider";
-import { useState } from "react";
+import Grid from "@mui/material/Grid";
+import Skeleton from "@mui/material/Skeleton";
+import Typography from "@mui/material/Typography";
 
 import { colors } from "@/colors";
-import { mockOrders } from "@/data/orders";
-import type { Order } from "@/types/order";
+import { useOrders } from "@/hooks/useProducts";
 
 import EmptyOrders from "./Empty";
 import OrdersHeading from "./Heading";
 import OrderList from "./List";
 import { OrderDialog } from "./OrderDialog";
 
+const skeletonCards = Array.from({ length: 3 }, (_, index) => index);
+
 export default function OrdersContainer() {
-  const orders = mockOrders;
-  const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const { data, isLoading, isError } = useOrders();
+  const orders = data?.data ?? [];
+
+  if (isLoading) {
+    return (
+      <Container maxWidth={false} sx={{ maxWidth: 1320, py: { xs: 4, md: 6 } }}>
+        <Grid container spacing={3}>
+          {skeletonCards.map((card) => (
+            <Grid key={card} size={{ xs: 12, sm: 6, lg: 4 }}>
+              <Skeleton variant="rectangular" width="100%" height={230} />
+            </Grid>
+          ))}
+        </Grid>
+      </Container>
+    );
+  }
+
+  if (isError) {
+    return <Typography>Não foi possível carregar os pedidos.</Typography>;
+  }
 
   return (
     <Container maxWidth={false} sx={{ maxWidth: 1320, py: { xs: 4, md: 6 } }}>
@@ -27,10 +48,10 @@ export default function OrdersContainer() {
       {orders.length === 0 ? (
         <EmptyOrders />
       ) : (
-        <OrderList orders={orders} onSelect={setSelectedOrder} />
+        <OrderList orders={orders} />
       )}
 
-      <OrderDialog order={selectedOrder} onClose={() => setSelectedOrder(null)} />
+      <OrderDialog />
     </Container>
   );
 }

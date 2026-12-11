@@ -9,6 +9,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 
 import { colors } from "@/colors";
+import { useOrderDialogStore } from "@/stores/order-dialog-store";
 import type { Order } from "@/types/order";
 
 import { formatBRL, formatOrderDate, itemsLabel, padIndex, shortOrderId } from "./format";
@@ -17,10 +18,10 @@ type OrderCardProps = {
   order: Order;
   index: number;
   total: number;
-  onSelect: (order: Order) => void;
 };
 
-export function OrderCard({ order, index, total, onSelect }: OrderCardProps) {
+export function OrderCard({ order, index, total }: OrderCardProps) {
+  const { persist } = useOrderDialogStore();
   return (
     <Card
       variant="outlined"
@@ -38,7 +39,7 @@ export function OrderCard({ order, index, total, onSelect }: OrderCardProps) {
       }}
     >
       <CardActionArea
-        onClick={() => onSelect(order)}
+        onClick={() => persist({ selectedOrder: order, showDialog: true })}
         sx={{ height: "100%", "& .MuiCardActionArea-focusHighlight": { background: "transparent" } }}
       >
         <CardContent
@@ -91,7 +92,7 @@ export function OrderCard({ order, index, total, onSelect }: OrderCardProps) {
             <Typography
               sx={{ color: "text.secondary", fontSize: 11, fontWeight: 600, letterSpacing: "0.12em", mt: 1 }}
             >
-              {itemsLabel(order.items.length)}
+              {itemsLabel(order.OrderItems.length)}
             </Typography>
           </Box>
 
