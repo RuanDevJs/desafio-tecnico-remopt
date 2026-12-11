@@ -92,7 +92,7 @@ export default function ProductDialogBody({ product, open, close }: { product: P
             letterSpacing: "0.16em",
           }}
         >
-          {inStock ? "EM ESTOQUE" : "SEM ESTOQUE :("}
+          {inStock ? "EM ESTOQUE" : "ESGOTADO"}
         </Typography>
       </Box>
 

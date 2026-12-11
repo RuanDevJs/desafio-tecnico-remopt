@@ -55,7 +55,7 @@ export function ProductCard({ product, index, total }: ProductCardProps) {
           <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
             <Box sx={{ bgcolor: statusColor, height: 8, width: 8 }} />
             <Typography sx={{ color: statusColor, fontSize: 11, fontWeight: 800, letterSpacing: "0.12em" }}>
-              {inStock ? "EM ESTOQUE" : "SEM ESTOQUE"}
+              {inStock ? "EM ESTOQUE" : "ESGOTADO"}
             </Typography>
           </Stack>
         </Stack>

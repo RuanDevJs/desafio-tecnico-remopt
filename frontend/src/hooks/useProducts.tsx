@@ -1,23 +1,19 @@
 import { useQuery } from "@tanstack/react-query";
+import { useSearchParams } from "next/navigation";
 
-import { findAllOrders } from "@/services/orders/find-all-orders";
 import { findAllProducts } from "@/services/products/find-all-products";
 
 export default function useProducts() {
+  const searchQuery = useSearchParams();
+  const name = searchQuery.get("name");
+
   const { data, isLoading, isFetched, isError } = useQuery({
-    queryKey: ["find-all-products"],
-    queryFn: async () => await findAllProducts(),
+    queryKey: ["find-all-products", name],
+    queryFn: async () => name ? await findAllProducts(name) : await findAllProducts(),
+    staleTime: 0,
   });
 
 
   return { data, isLoading, isFetched, isError }
 }
 
-export function useOrders() {
-  const { data, isLoading, isFetched, isError } = useQuery({
-    queryKey: ["find-all-orders"],
-    queryFn: async () => await findAllOrders(),
-  });
-
-  return { data, isLoading, isFetched, isError }
-}

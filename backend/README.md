@@ -399,7 +399,7 @@ Exemplo em que os preços no banco são `0.10` e `0.20`:
 | 400    | Quantidade ausente ou string         | `Invalid input: expected number, received undefined` ou `received string`      |
 | 400    | O mesmo produto repetido no carrinho | `O carrinho não pode repetir o mesmo produto.`                                 |
 | 404    | Algum produto não existe             | `Produtos não encontrado: <uuid>` (vários UUIDs separados por vírgula)         |
-| 409    | Estoque não cobre a quantidade       | `Estoque zerado para os produtos: <nome>` (vários nomes separados por vírgula) |
+| 409    | Estoque não cobre a quantidade       | `A quantidade pedida não cabe no estoque de: <nome>` (vários nomes separados por vírgula) |
 
 No `409` e no `404` de produto ausente, o pedido não é criado e o estoque dos outros itens permanece igual. Duas compras simultâneas do mesmo produto disputam a linha: só uma leva a última unidade; a outra recebe `409`.
 
@@ -415,7 +415,7 @@ Substitui os itens do pedido pelo carrinho enviado e ajusta o estoque pela difer
 | 400    | Carrinho inválido                     | As mesmas mensagens do `POST /orders`     |
 | 404    | Pedido ausente                        | `Pedido não encontrado.`                  |
 | 404    | Produto do novo carrinho ausente      | `Produtos não encontrado: <uuid>`         |
-| 409    | Estoque insuficiente para a diferença | `Estoque zerado para os produtos: <nome>` |
+| 409    | Estoque insuficiente para a diferença | `A quantidade pedida não cabe no estoque de: <nome>` |
 
 ### `DELETE /orders/:id`
 

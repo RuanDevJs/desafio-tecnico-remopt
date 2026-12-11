@@ -7,7 +7,7 @@ import Skeleton from "@mui/material/Skeleton";
 import Typography from "@mui/material/Typography";
 
 import { colors } from "@/colors";
-import { useOrders } from "@/hooks/useProducts";
+import useOrders from "@/hooks/useOrder";
 
 import EmptyOrders from "./Empty";
 import OrdersHeading from "./Heading";
@@ -17,7 +17,9 @@ import { OrderDialog } from "./OrderDialog";
 const skeletonCards = Array.from({ length: 3 }, (_, index) => index);
 
 export default function OrdersContainer() {
-  const { data, isLoading, isError } = useOrders();
+  const { findAllOrdersQuery } = useOrders();
+  const { data, isLoading, isError } = findAllOrdersQuery;
+
   const orders = data?.data ?? [];
 
   if (isLoading) {
