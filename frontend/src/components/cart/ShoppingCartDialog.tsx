@@ -20,6 +20,7 @@ import { colors } from "@/colors";
 import useOrder from "@/hooks/useOrder";
 import useProducts from "@/hooks/useProducts";
 import { useShoppingCartStore } from "@/stores/shopping-cart-store";
+import type { FindAllProductsResponse } from "@/types/product";
 
 import { formatCents, summarizeCart } from "./cart-math";
 import { CartItemCard } from "./CartItemCard";
@@ -45,7 +46,8 @@ export function ShoppingCartDialog({ open, onClose }: ShoppingCartDialogProps) {
   const { data } = useProducts();
   const queryClient = useQueryClient();
   const [feedback, setFeedback] = useState<OrderFeedback | null>(null);
-  const { lines, totalCents, totalItems } = summarizeCart(items, data?.data ?? []);
+  const catalog = queryClient.getQueryData<FindAllProductsResponse>(["find-all-products", null]);
+  const { lines, totalCents, totalItems } = summarizeCart(items, catalog?.data ?? data?.data ?? []);
   const isEmpty = lines.length === 0;
   const { createOrderMutation } = useOrder();
   const isSubmitting = createOrderMutation.isPending;

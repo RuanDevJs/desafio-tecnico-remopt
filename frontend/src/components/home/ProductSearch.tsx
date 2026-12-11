@@ -4,7 +4,8 @@ import { Close, Search } from "@mui/icons-material";
 import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
 import InputBase from "@mui/material/InputBase";
-import { useId, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { type SubmitEvent, useId, useRef, useState } from "react";
 
 import { colors } from "@/colors";
 
@@ -14,30 +15,78 @@ const EXPAND_MS = 460;
 const EXPAND_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 export default function ProductSearch() {
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
+  const searchParams = useSearchParams();
+  const name = searchParams.get("name") ?? "";
+  const [draft, setDraft] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [syncedName, setSyncedName] = useState(name);
   const inputRef = useRef<HTMLInputElement>(null);
   const searchButtonRef = useRef<HTMLButtonElement>(null);
   const inputId = useId();
+  const { push } = useRouter();
+
+  if (name !== syncedName) {
+    setSyncedName(name);
+    setDraft(null);
+    setCollapsed(false);
+    setExpanded(name.length > 0);
+  }
+
+  const query = draft ?? name;
+  const open = !collapsed && (expanded || name.length > 0);
 
   function expand() {
-    setOpen(true);
+    setCollapsed(false);
+    setExpanded(true);
     requestAnimationFrame(() => {
       inputRef.current?.focus();
     });
   }
 
   function collapse() {
-    setQuery("");
-    setOpen(false);
+    setDraft("");
+    setExpanded(false);
+    setCollapsed(true);
     searchButtonRef.current?.focus();
+
+    if (!searchParams.has("name")) {
+      return;
+    }
+
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("name");
+    const next = params.toString();
+    push(next ? `/?${next}` : "/");
+  }
+
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const nextName = query.trim();
+
+    if (!nextName) {
+      collapse();
+      return;
+    }
+
+    setDraft(nextName);
+    setCollapsed(false);
+    setExpanded(true);
+
+    if (nextName === name) {
+      return;
+    }
+
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("name", nextName);
+    push(`/?${params.toString()}`);
   }
 
   return (
     <Box
       component="form"
       role="search"
-      onSubmit={(event) => event.preventDefault()}
+      onSubmit={handleSubmit}
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
           event.preventDefault();
@@ -103,7 +152,7 @@ export default function ProductSearch() {
           inputRef={inputRef}
           value={query}
           placeholder="NOME DO PRODUTO"
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => setDraft(event.target.value)}
           inputProps={{
             "aria-label": "Nome do produto",
             autoCapitalize: "off",
