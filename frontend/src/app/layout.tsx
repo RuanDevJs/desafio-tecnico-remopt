@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk } from "next/font/google";
 
 import { AppProviders } from "@/app/providers";
+import { SiteHeader } from "@/components/Header";
 
 const fontDefault = Space_Grotesk({
   display: "swap",
@@ -66,7 +67,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={fontDefault.variable}>
       <body>
-        <AppProviders>{children}</AppProviders>
+        <AppProviders>
+          <SiteHeader />
+          {children}
+        </AppProviders>
       </body>
     </html>
   );
