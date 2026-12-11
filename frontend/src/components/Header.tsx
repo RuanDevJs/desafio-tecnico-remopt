@@ -9,6 +9,7 @@ import Stack from "@mui/material/Stack";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import { colors } from "@/colors";
 import { CartButton } from "@/components/cart/CartButton";
@@ -29,6 +30,12 @@ const links = [
 ];
 
 export function SiteHeader() {
+  const { push } = useRouter();
+
+  function handleClick(routing: string) {
+    push(routing)
+  }
+
   return (
     <AppBar
       position="sticky"
@@ -99,11 +106,10 @@ export function SiteHeader() {
                 ) : null}
                 <Button
                   color="inherit"
-                  sx={{ fontSize: 12, fontWeight: 400, letterSpacing: "0.14em", minWidth: 0, py: "5px", px: "12px", borderRadius: "5px" }}
+                  sx={{ borderRadius: "5px", display: "block", py: "5px", px: "12px", width: "100%", height: "100%", fontSize: 12, fontWeight: 400, letterSpacing: "0.14em", textDecoration: "none", color: colors.ink }}
+                  onClick={() => handleClick(label.routing)}
                 >
-                  <Link href={label.routing} style={{ display: "block", fontSize: 12, fontWeight: 400, letterSpacing: "0.14em", textDecoration: "none", color: colors.ink }}>
-                    {label.text}
-                  </Link>
+                  {label.text}
                 </Button>
               </Stack>
             ))}

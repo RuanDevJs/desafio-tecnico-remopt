@@ -8,6 +8,7 @@ import useProducts from '@/hooks/useProducts';
 
 import HeadingProductSection from './Heading';
 import ListAllProductSection from './Products'
+import ProductSearch from './ProductSearch';
 
 const skeletonCards = Array.from({ length: 9 }, (_, index) => index);
 
@@ -56,6 +57,8 @@ export default function HomeContainer() {
         </Stack>
 
         <HeadingProductSection total={data?.data.length} />
+
+        <ProductSearch />
 
         <Divider sx={{ borderBottomWidth: 2, borderColor: colors.ink, mb: 3 }} />
 
