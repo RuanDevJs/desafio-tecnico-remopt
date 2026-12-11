@@ -66,6 +66,7 @@ export function ShoppingCartDialog({ open, onClose }: ShoppingCartDialogProps) {
     onClose();
     setFeedback({ severity: "success", message: "Pedido criado com sucesso." });
     void queryClient.invalidateQueries({ queryKey: ["find-all-products"] });
+    void queryClient.invalidateQueries({ queryKey: ["find-all-orders"] });
   }
 
   return (
