@@ -8,7 +8,6 @@ export default function HomePage() {
     <Box component="main">
       <SiteHeader />
       <HomeContainer />
-
     </Box>
   );
 }
