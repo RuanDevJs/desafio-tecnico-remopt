@@ -122,6 +122,7 @@ export function SiteHeader() {
           >
             <CartButton />
             <Button
+              onClick={() => push("/painel-do-admin")}
               variant="outlined"
               endIcon={<ArrowOutward />}
               sx={{
