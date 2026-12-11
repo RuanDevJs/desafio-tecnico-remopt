@@ -1,6 +1,6 @@
 "use client";
 
-import { Article, GitHub, Language, LinkedIn, OndemandVideo } from "@mui/icons-material";
+import { Article, GitHub, Language, LinkedIn } from "@mui/icons-material";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
@@ -29,12 +29,7 @@ const links: { href: string; label: string; icon: ReactNode }[] = [
     href: "https://dev.to/ruanvitor",
     icon: <Article />,
     label: "CONHECER MEU BLOG",
-  },
-  {
-    href: "#",
-    icon: <OndemandVideo />,
-    label: "VÍDEO DE APRESENTAÇÃO",
-  },
+  }
 ];
 
 export default function AboutHeader() {
@@ -106,8 +101,8 @@ export default function AboutHeader() {
                 external
                   ? undefined
                   : (event) => {
-                      event.preventDefault();
-                    }
+                    event.preventDefault();
+                  }
               }
               sx={{
                 borderColor: colors.ink,
