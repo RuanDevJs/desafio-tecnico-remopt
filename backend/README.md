@@ -97,7 +97,7 @@ A API lê `.env.dev`, `.env.test` ou `.env.prod`, conforme `NODE_ENV`. Em `dev` 
 | `DATABASE_PASSWORD` | sim         | `123456`               | Senha                                                        |
 | `DATABASE_NAME`     | sim         | `supermarket_database` | Nome do banco. Os testes Docker usam `supermarket_test`      |
 
-No Compose, se `DATABASE_PORT` não estiver definida, o Postgres é publicado em **5432** e a API em **5150**. Um `.env` na raiz do repositório entra nessa interpolação. O `backend/.env.example` usa a porta **1984** no host: quem for rodar `npm run dev` contra o Compose precisa publicar o banco nessa porta, ou ajustar `DATABASE_PORT` nos dois lados.
+No Compose, se `DATABASE_PORT` não estiver definida, o Postgres é publicado em **5432**, a API em **5150** e a tela em **3000**. Um `.env` na raiz do repositório entra nessa interpolação. O `backend/.env.example` usa a porta **1984** no host: quem for rodar `npm run dev` contra o Compose precisa publicar o banco nessa porta, ou ajustar `DATABASE_PORT` nos dois lados.
 
 ## Scripts
 
@@ -123,7 +123,7 @@ Na raiz do repositório:
 docker compose up --build
 ```
 
-Sobe o Postgres e a API. As tabelas e o seed acontecem na subida da API. A API fica em `http://localhost:5150` quando `SERVER_PORT` não é alterada.
+Sobe o Postgres, a API e o frontend. As tabelas e o seed acontecem na subida da API. A tela abre em `http://localhost:3000` quando `WEB_PORT` não é alterada. A API fica em `http://localhost:5150` quando `SERVER_PORT` não é alterada.
 
 ### Testes
 
@@ -399,7 +399,7 @@ Exemplo em que os preços no banco são `0.10` e `0.20`:
 | 400    | Quantidade ausente ou string         | `Invalid input: expected number, received undefined` ou `received string`      |
 | 400    | O mesmo produto repetido no carrinho | `O carrinho não pode repetir o mesmo produto.`                                 |
 | 404    | Algum produto não existe             | `Produtos não encontrado: <uuid>` (vários UUIDs separados por vírgula)         |
-| 409    | Estoque não cobre a quantidade       | `Estoque zerado para os produtos: <nome>` (vários nomes separados por vírgula) |
+| 409    | Estoque não cobre a quantidade       | `A quantidade pedida não cabe no estoque de: <nome>` (vários nomes separados por vírgula) |
 
 No `409` e no `404` de produto ausente, o pedido não é criado e o estoque dos outros itens permanece igual. Duas compras simultâneas do mesmo produto disputam a linha: só uma leva a última unidade; a outra recebe `409`.
 
@@ -415,7 +415,7 @@ Substitui os itens do pedido pelo carrinho enviado e ajusta o estoque pela difer
 | 400    | Carrinho inválido                     | As mesmas mensagens do `POST /orders`     |
 | 404    | Pedido ausente                        | `Pedido não encontrado.`                  |
 | 404    | Produto do novo carrinho ausente      | `Produtos não encontrado: <uuid>`         |
-| 409    | Estoque insuficiente para a diferença | `Estoque zerado para os produtos: <nome>` |
+| 409    | Estoque insuficiente para a diferença | `A quantidade pedida não cabe no estoque de: <nome>` |
 
 ### `DELETE /orders/:id`
 

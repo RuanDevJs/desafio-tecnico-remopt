@@ -80,7 +80,9 @@ export default class UpdateOrderUseCase {
       });
 
       if (insufficientProductNames.length > 0) {
-        throw new InsufficientStockError("Estoque zerado para os produtos: " + insufficientProductNames);
+        throw new InsufficientStockError(
+          "A quantidade pedida não cabe no estoque de: " + insufficientProductNames.join(", "),
+        );
       }
 
       let totalInCents = 0;
