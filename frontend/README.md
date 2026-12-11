@@ -32,6 +32,18 @@ O modelo está em `frontend/.env.example`. Sem o arquivo, o padrão é `http://l
 
 No navegador, o Axios chama `/api/backend`. No servidor, chama `API_URL` direto.
 
+No Docker Compose, `API_URL` é `http://api:5150`: `api` é o nome do serviço na rede do Compose, e `localhost` dentro do container seria o próprio frontend. O rewrite é definido no build da imagem. Mudou `SERVER_PORT`? Suba de novo com `--build`.
+
+## Docker
+
+Na raiz do repositório:
+
+```bash
+docker compose up --build
+```
+
+Esse comando sobe o Postgres, a API e esta tela. Nada além do Docker precisa estar instalado. A tela abre em `http://localhost:3000`. A API responde em `http://localhost:5150`. `WEB_PORT` muda só a porta publicada da tela.
+
 ## Scripts
 
 Os comandos npm rodam dentro de `frontend/`, depois de `npm ci`.
@@ -60,7 +72,9 @@ frontend/
 ├── package-lock.json
 ├── tsconfig.json
 ├── next.config.ts
-└── eslint.config.mjs
+├── eslint.config.mjs
+├── Dockerfile
+└── .dockerignore
 ```
 
 Cada store Zustand é um módulo próprio, com `create` de `zustand`. Não há store global única.

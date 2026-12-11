@@ -39,6 +39,25 @@ services:
       postgres:
         condition: service_healthy
 
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        API_URL: http://api:${SERVER_PORT:-5150}
+    container_name: supermarket-frontend
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      API_URL: http://api:${SERVER_PORT:-5150}
+    depends_on:
+      api:
+        condition: service_started
+
   # docker compose --profile test run --rm --build test
   test:
     profiles: ["test"]

@@ -1,6 +1,8 @@
 import type { Product } from "@/types/product";
 
-export const products: Product[] = [
+type CatalogProduct = Pick<Product, "name" | "price" | "stock">;
+
+export const products: CatalogProduct[] = [
   { name: "Arroz branco 5kg", price: "22.90", stock: 40 },
   { name: "Feijão carioca 1kg", price: "8.50", stock: 30 },
   { name: "Açúcar refinado 1kg", price: "4.79", stock: 25 },

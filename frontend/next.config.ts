@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const apiUrl = (process.env.API_URL ?? "http://localhost:5150").replace(/\/$/, "");
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   reactStrictMode: true,
   poweredByHeader: false,
   agentRules: false,

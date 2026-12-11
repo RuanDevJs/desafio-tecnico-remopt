@@ -8,8 +8,8 @@ import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Suspense } from "react";
 
 import { colors } from "@/colors";
 import { CartButton } from "@/components/cart/CartButton";
@@ -120,7 +120,9 @@ export function SiteHeader() {
             spacing={1.5}
             sx={{ alignItems: "center", flexWrap: "nowrap", justifySelf: { lg: "end" } }}
           >
-            <CartButton />
+            <Suspense fallback={null}>
+              <CartButton />
+            </Suspense>
             <Button
               onClick={() => push("/painel-do-admin")}
               variant="outlined"

@@ -97,7 +97,7 @@ A API lê `.env.dev`, `.env.test` ou `.env.prod`, conforme `NODE_ENV`. Em `dev` 
 | `DATABASE_PASSWORD` | sim         | `123456`               | Senha                                                        |
 | `DATABASE_NAME`     | sim         | `supermarket_database` | Nome do banco. Os testes Docker usam `supermarket_test`      |
 
-No Compose, se `DATABASE_PORT` não estiver definida, o Postgres é publicado em **5432** e a API em **5150**. Um `.env` na raiz do repositório entra nessa interpolação. O `backend/.env.example` usa a porta **1984** no host: quem for rodar `npm run dev` contra o Compose precisa publicar o banco nessa porta, ou ajustar `DATABASE_PORT` nos dois lados.
+No Compose, se `DATABASE_PORT` não estiver definida, o Postgres é publicado em **5432**, a API em **5150** e a tela em **3000**. Um `.env` na raiz do repositório entra nessa interpolação. O `backend/.env.example` usa a porta **1984** no host: quem for rodar `npm run dev` contra o Compose precisa publicar o banco nessa porta, ou ajustar `DATABASE_PORT` nos dois lados.
 
 ## Scripts
 
@@ -123,7 +123,7 @@ Na raiz do repositório:
 docker compose up --build
 ```
 
-Sobe o Postgres e a API. As tabelas e o seed acontecem na subida da API. A API fica em `http://localhost:5150` quando `SERVER_PORT` não é alterada.
+Sobe o Postgres, a API e o frontend. As tabelas e o seed acontecem na subida da API. A tela abre em `http://localhost:3000` quando `WEB_PORT` não é alterada. A API fica em `http://localhost:5150` quando `SERVER_PORT` não é alterada.
 
 ### Testes
 
