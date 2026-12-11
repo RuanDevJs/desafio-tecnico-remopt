@@ -1,4 +1,4 @@
-import { ArrowOutward, Code, ViewInArOutlined } from "@mui/icons-material";
+import { ArrowOutward, Code } from "@mui/icons-material";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -9,6 +9,7 @@ import Typography from "@mui/material/Typography";
 import Link from "next/link";
 
 import { colors } from "@/colors";
+import { CartButton } from "@/components/cart/CartButton";
 
 const links = [
   {
@@ -20,7 +21,7 @@ const links = [
     text: "MEUS PEDIDOS"
   },
   {
-    routing: "/meus-pedidos",
+    routing: "/conhecer-ruan-vitor",
     text: "<Conhecer Ruan Vitor />"
   }
 ];
@@ -37,7 +38,7 @@ export function SiteHeader() {
         color: "text.primary",
       }}
     >
-      <Container maxWidth="lg">
+      <Container maxWidth={false} sx={{ maxWidth: 1320 }}>
         <Toolbar
           disableGutters
           sx={{
@@ -106,31 +107,40 @@ export function SiteHeader() {
             ))}
           </Stack>
 
-          <Button
-            variant="outlined"
-            endIcon={<ArrowOutward />}
-            sx={{
-              borderColor: colors.ink,
-              borderWidth: 2,
-              boxShadow: "4px 4px 0px rgba(0,0,0,100%)",
-              color: colors.ink,
-              fontSize: 12,
-              fontWeight: 800,
-              justifySelf: { xs: "start", lg: "end" },
-              letterSpacing: "0.08em",
-              px: 2,
-              py: 1,
-              width: "fit-content",
-              transition: "0.12s ease-in-out",
-              ":hover": {
-                background: colors.mint,
-                boxShadow: "6px 6px 0px rgba(0,0,0,100%)",
-                transform: "translate3d(-1px,-1px,0)"
-              }
-            }}
+          <Stack
+            direction="row"
+            spacing={1.5}
+            sx={{ alignItems: "center", flexWrap: "nowrap", justifySelf: { lg: "end" } }}
           >
-            PAINEL DO ADMINISTRADOR
-          </Button>
+            <CartButton />
+            <Button
+              variant="outlined"
+              endIcon={<ArrowOutward />}
+              sx={{
+                borderColor: colors.ink,
+                borderWidth: 2,
+                boxShadow: "4px 4px 0px rgba(0,0,0,100%)",
+                color: colors.ink,
+                fontSize: 12,
+                fontWeight: 800,
+                justifySelf: { xs: "start", lg: "end" },
+                flexShrink: 0,
+                letterSpacing: "0.08em",
+                px: 2,
+                py: 1,
+                whiteSpace: "nowrap",
+                width: "fit-content",
+                transition: "0.12s ease-in-out",
+                ":hover": {
+                  background: colors.mint,
+                  boxShadow: "6px 6px 0px rgba(0,0,0,100%)",
+                  transform: "translate3d(-1px,-1px,0)"
+                }
+              }}
+            >
+              PAINEL DO ADMINISTRADOR
+            </Button>
+          </Stack>
         </Toolbar>
       </Container>
     </AppBar>

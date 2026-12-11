@@ -3,7 +3,7 @@
 import { Box, Container, Divider, Grid, Skeleton, Stack, Typography } from '@mui/material'
 
 import { colors } from '@/colors'
-import { ProductDialog } from '@/components/ProductDialog';
+import { ProductDialog } from '@/components/dialog/ProductDialog';
 import useProducts from '@/hooks/useProducts';
 
 import HeadingProductSection from './Heading';
@@ -16,7 +16,7 @@ export default function HomeContainer() {
 
   if (isLoading) {
     return (
-      <Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
+      <Container maxWidth={false} sx={{ maxWidth: 1320, py: { xs: 4, md: 6 } }}>
         <Grid container sx={{ justifyContent: "space-between", mb: "3rem" }} spacing={2}>
           <Grid size={{ xs: 12, sm: 6, lg: 4 }}>
             <Skeleton variant="rectangular" width="60%" height={50} />
@@ -47,7 +47,7 @@ export default function HomeContainer() {
 
   if (data && data.data.length) {
     return (
-      <Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
+      <Container maxWidth={false} sx={{ maxWidth: 1320, py: { xs: 4, md: 6 } }}>
         <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 2 }}>
           <Box sx={{ bgcolor: colors.stock, height: 12, width: 12 }} />
           <Typography sx={{ color: colors.stock, fontSize: 12, fontWeight: 800, letterSpacing: "0.16em" }}>
@@ -61,6 +61,7 @@ export default function HomeContainer() {
 
         <ListAllProductSection data={data.data} />
         <ProductDialog />
+
       </Container>
     )
   }

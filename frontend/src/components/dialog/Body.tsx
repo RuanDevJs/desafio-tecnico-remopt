@@ -1,87 +1,32 @@
 "use client";
 
-import { Add, Close, Remove } from "@mui/icons-material";
+import { Add, Remove, ShoppingCart } from "@mui/icons-material";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import Dialog from "@mui/material/Dialog";
 import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
 
 import { colors } from "@/colors";
-import { useDialogStore } from "@/stores/dialog-store";
+import { useShoppingCartStore } from "@/stores/shopping-cart-store";
 import type { Product } from "@/types/product";
 
-export function ProductDialog() {
-  const { data, persist } = useDialogStore();
-  const product = data?.selectedProduct ?? null;
-  const open = Boolean(data?.showDialog);
-
-  function close() {
-    persist({
-      selectedProduct: product,
-      showDialog: false,
-    });
-  }
-
-  return (
-    <Dialog
-      open={open}
-      onClose={close}
-      aria-labelledby="product-dialog-title"
-      maxWidth={false}
-      slotProps={{
-        paper: {
-          elevation: 0,
-          sx: {
-            border: `1px solid ${colors.ink}`,
-            boxShadow: "none",
-            m: 2,
-            maxWidth: 520,
-            width: "calc(100% - 32px)",
-          },
-        },
-      }}
-    >
-      <Stack
-        direction="row"
-        sx={{
-          alignItems: "center",
-          borderBottom: `1px solid ${colors.ink}`,
-          justifyContent: "space-between",
-          px: 2.5,
-          py: 1.75,
-        }}
-      >
-        <Typography sx={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.08em" }}>
-          DETALHES DO PRODUTO
-        </Typography>
-        <IconButton
-          aria-label="Fechar"
-          onClick={close}
-          sx={{
-            border: `1px solid ${colors.ink}`,
-            borderRadius: 0,
-            color: colors.ink,
-            height: 36,
-            width: 36,
-          }}
-        >
-          <Close sx={{ fontSize: 18 }} />
-        </IconButton>
-      </Stack>
-
-      {product ? <ProductDialogBody product={product} open={open} /> : null}
-    </Dialog>
-  );
+function formatPrice(price: string) {
+  return Number(price).toLocaleString("pt-BR", {
+    currency: "BRL",
+    style: "currency",
+  });
 }
 
-function ProductDialogBody({ product, open }: { product: Product; open: boolean }) {
+export default function ProductDialogBody({ product, open, close }: { product: Product; open: boolean, close: () => void }) {
   const stock = product.stock;
   const inStock = stock > 0;
+
   const [quantity, setQuantity] = useState(() => (stock > 0 ? 1 : 0));
   const [session, setSession] = useState({ id: product.id, open });
+
+  const { persist } = useShoppingCartStore();
 
   if (product.id !== session.id || (open && !session.open)) {
     setSession({ id: product.id, open });
@@ -98,6 +43,11 @@ function ProductDialogBody({ product, open }: { product: Product; open: boolean 
 
   function increase() {
     setQuantity(Math.min(stock, visibleQuantity + 1));
+  }
+
+  function handleClick() {
+    persist({ id: product.id, quantity })
+    close();
   }
 
   return (
@@ -147,11 +97,16 @@ function ProductDialogBody({ product, open }: { product: Product; open: boolean 
       </Box>
 
       <Stack spacing={1.5} sx={{ mt: 3 }}>
-        <Typography sx={{ fontSize: 12, fontWeight: 800, letterSpacing: "0.12em" }}>
-          QUANTIDADE
-        </Typography>
+        <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+          <Typography sx={{ fontSize: 12, fontWeight: 800, letterSpacing: "0.12em" }}>
+            QUANTIDADE
+          </Typography>
+          <Typography sx={{ color: "text.secondary", fontSize: 10, fontWeight: 700 }}>
+            {inStock ? `(MÁXIMO ${stock} ${stock === 1 ? "UNIDADE)" : "UNIDADES)"}` : "SEM UNIDADES DISPONÍVEIS"}
+          </Typography>
+        </Stack>
 
-        <Stack direction="row" spacing={2} sx={{ alignItems: "center", flexWrap: "wrap" }}>
+        <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
           <Stack
             direction="row"
             sx={{
@@ -180,40 +135,28 @@ function ProductDialogBody({ product, open }: { product: Product; open: boolean 
               <Add fontSize="small" />
             </IconButton>
           </Stack>
-
-          <Typography sx={{ color: "text.secondary", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em" }}>
-            {inStock ? `MÁXIMO ${stock} ${stock === 1 ? "UNIDADE" : "UNIDADES"}` : "SEM UNIDADES DISPONÍVEIS"}
-          </Typography>
-        </Stack>
-
-        <Button
-          type="button"
-          fullWidth
-          variant="outlined"
-          disabled={!inStock}
-          sx={{
-            borderColor: colors.ink,
-            color: colors.ink,
-            fontSize: 12,
-            fontWeight: 800,
-            letterSpacing: "0.1em",
-            py: 1.25,
-            "&:hover": {
-              bgcolor: colors.mint,
+          {inStock && <Button
+            type="button"
+            variant="outlined"
+            disabled={!inStock}
+            sx={{
+              width: "80%",
+              bgcolor: colors.ink,
               borderColor: colors.ink,
-            },
-          }}
-        >
-          ADICIONAR AO CARRINHO
-        </Button>
+              color: "#fff",
+              fontSize: 12,
+              fontWeight: 800,
+              letterSpacing: "0.1em",
+              py: 1.25,
+              gap: "12px",
+            }}
+            onClick={handleClick}
+          >
+            ADICIONAR AO CARRINHO
+            <ShoppingCart fontSize="small" />
+          </Button>}
+        </Stack>
       </Stack>
     </Box>
   );
-}
-
-function formatPrice(price: string) {
-  return Number(price).toLocaleString("pt-BR", {
-    currency: "BRL",
-    style: "currency",
-  });
 }
