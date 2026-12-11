@@ -19,7 +19,7 @@ type ShoppingCartStore = {
 
 
 export const useShoppingCartStore = create<ShoppingCartStore>()((set) => ({
-  data: [],
+  data: [] as IShoppingCartStore[],
   persist(payload) {
     set((oldState) => {
       const alreadyInCart = oldState.data.some((product) => product.id === payload.id);
